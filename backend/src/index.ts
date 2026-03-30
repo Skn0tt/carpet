@@ -120,6 +120,9 @@ app.post("/api/checkout", async (req, res) => {
     return;
   }
 
+  // Simulate order processing delay (inventory check, payment validation, etc.)
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+
   const result: CheckoutResponse = {
     carpetName: carpet.name,
     subtotal: carpet.price,

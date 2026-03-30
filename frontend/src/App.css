@@ -68,19 +68,12 @@ main {
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
-  cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  border: 2px solid transparent;
 }
 
 .carpet-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
-}
-
-.carpet-card.selected {
-  border-color: #8b6914;
-  box-shadow: 0 8px 24px rgba(139, 105, 20, 0.25);
 }
 
 /* Carpet Pattern Visual */
@@ -142,6 +135,13 @@ main {
   border-radius: 4px;
 }
 
+.carpet-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
 .carpet-price {
   font-family: "Playfair Display", serif;
   font-size: 1.4rem;
@@ -149,37 +149,100 @@ main {
   color: #8b6914;
 }
 
-/* Checkout */
-.checkout-section {
-  margin-top: 1rem;
-}
-
-.checkout-card {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
-  max-width: 560px;
-}
-
-.checkout-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #f0ebe4;
-}
-
-.checkout-item .label {
-  color: #8b7b70;
+.buy-btn {
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, #8b6914, #a67c1a);
+  color: white;
+  border: none;
+  border-radius: 8px;
   font-size: 0.9rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 
-.checkout-item .value {
-  font-weight: 500;
+.buy-btn:hover {
+  opacity: 0.9;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 2rem;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 24px 64px rgba(44, 24, 16, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c1810;
+  z-index: 1;
+}
+
+.modal-close:hover {
+  background: white;
+}
+
+.modal-header .carpet-pattern {
+  height: 160px;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+  font-size: 0.85rem;
+  color: #6b5b50;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.modal-price {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #8b6914;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .address-field {
-  margin-top: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .address-field label {
@@ -205,28 +268,64 @@ main {
   border-color: #8b6914;
 }
 
-.checkout-btn {
-  margin-top: 1.25rem;
+.calculate-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #2c1810;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.calculate-btn:hover {
+  opacity: 0.9;
+}
+
+.calculate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.buy-now-btn {
+  margin-top: 1rem;
   width: 100%;
   padding: 0.85rem;
   background: linear-gradient(135deg, #8b6914, #a67c1a);
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   font-family: "Inter", sans-serif;
   cursor: pointer;
   transition: opacity 0.2s;
 }
 
-.checkout-btn:hover {
+.buy-now-btn:hover {
   opacity: 0.9;
-}
-
-.checkout-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 /* Order Summary */

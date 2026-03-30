@@ -63,8 +63,8 @@ function formatPrice(price: number) {
 
 export default function App() {
   const [carpets, setCarpets] = useState<Carpet[]>([]);
-  const [selectedCarpet, setSelectedCarpet] = useState<Carpet | null>(null);
-  const [address, setAddress] = useState("742 Evergreen Terrace, Springfield, IL 62704");
+  const [modalCarpet, setModalCarpet] = useState<Carpet | null>(null);
+  const [address, setAddress] = useState("");
   const [checkoutResult, setCheckoutResult] = useState<CheckoutResult | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -74,14 +74,26 @@ export default function App() {
       .then(setCarpets);
   }, []);
 
-  async function handleCheckout() {
-    if (!selectedCarpet) return;
+  function openModal(carpet: Carpet) {
+    setModalCarpet(carpet);
+    setAddress("");
+    setCheckoutResult(null);
+  }
+
+  function closeModal() {
+    setModalCarpet(null);
+    setAddress("");
+    setCheckoutResult(null);
+  }
+
+  async function handleCalculateShipping() {
+    if (!modalCarpet || !address) return;
     setLoading(true);
     setCheckoutResult(null);
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ carpetId: selectedCarpet.id, address }),
+      body: JSON.stringify({ carpetId: modalCarpet.id, address }),
     });
     const data = await res.json();
     setCheckoutResult(data);
@@ -102,14 +114,7 @@ export default function App() {
           <h2>Our Collection</h2>
           <div className="carpet-grid">
             {carpets.map((carpet) => (
-              <div
-                key={carpet.id}
-                className={`carpet-card ${selectedCarpet?.id === carpet.id ? "selected" : ""}`}
-                onClick={() => {
-                  setSelectedCarpet(carpet);
-                  setCheckoutResult(null);
-                }}
-              >
+              <div key={carpet.id} className="carpet-card">
                 <CarpetPattern color={carpet.color} pattern={carpet.pattern} />
                 <div className="carpet-info">
                   <h3>{carpet.name}</h3>
@@ -118,27 +123,45 @@ export default function App() {
                     <span>{carpet.width}' x {carpet.length}'</span>
                     <span>{carpet.weight} lbs</span>
                   </div>
-                  <p className="carpet-price">{formatPrice(carpet.price)}</p>
+                  <div className="carpet-card-footer">
+                    <p className="carpet-price">{formatPrice(carpet.price)}</p>
+                    <button
+                      className="buy-btn"
+                      onClick={() => openModal(carpet)}
+                    >
+                      Buy
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </section>
+      </main>
 
-        {selectedCarpet && (
-          <section className="checkout-section">
-            <h2>Checkout</h2>
-            <div className="checkout-card">
-              <div className="checkout-item">
-                <span className="label">Selected</span>
-                <span className="value">{selectedCarpet.name}</span>
+      {modalCarpet && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-label={`Buy ${modalCarpet.name}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close" onClick={closeModal} aria-label="Close">
+              &times;
+            </button>
+            <div className="modal-header">
+              <CarpetPattern color={modalCarpet.color} pattern={modalCarpet.pattern} />
+            </div>
+            <div className="modal-body">
+              <h2>{modalCarpet.name}</h2>
+              <p className="modal-desc">{modalCarpet.description}</p>
+              <div className="carpet-specs">
+                <span>{modalCarpet.width}' x {modalCarpet.length}'</span>
+                <span>{modalCarpet.weight} lbs</span>
               </div>
-              <div className="checkout-item">
-                <span className="label">Dimensions</span>
-                <span className="value">
-                  {selectedCarpet.width}' x {selectedCarpet.length}' ({selectedCarpet.weight} lbs)
-                </span>
-              </div>
+              <p className="modal-price">{formatPrice(modalCarpet.price)}</p>
+
               <div className="address-field">
                 <label htmlFor="address">Shipping Address</label>
                 <input
@@ -149,17 +172,24 @@ export default function App() {
                   placeholder="Enter your shipping address"
                 />
               </div>
+
               <button
-                className="checkout-btn"
-                onClick={handleCheckout}
+                className="calculate-btn"
+                onClick={handleCalculateShipping}
                 disabled={loading || !address}
               >
-                {loading ? "Calculating..." : "Place Order"}
+                {loading ? (
+                  <>
+                    <span className="spinner" />
+                    Calculating...
+                  </>
+                ) : (
+                  "Calculate Shipping"
+                )}
               </button>
 
               {checkoutResult && (
                 <div className="order-summary">
-                  <h3>Order Summary</h3>
                   <div className="summary-row">
                     <span>Subtotal</span>
                     <span>{formatPrice(checkoutResult.subtotal)}</span>
@@ -188,12 +218,13 @@ export default function App() {
                     <span>Total</span>
                     <span>{formatPrice(checkoutResult.total)}</span>
                   </div>
+                  <button className="buy-now-btn">Buy Now</button>
                 </div>
               )}
             </div>
-          </section>
-        )}
-      </main>
+          </div>
+        </div>
+      )}
 
       <footer>
         <p>Luxe Carpets &mdash; Since 1987</p>
