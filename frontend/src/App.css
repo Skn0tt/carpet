@@ -1,0 +1,278 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #faf7f2;
+  color: #2c1810;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", serif;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #2c1810 0%, #4a2c2a 100%);
+  color: #faf7f2;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  font-size: 1rem;
+  opacity: 0.7;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Main */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.catalog h2,
+.checkout-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2c1810;
+}
+
+/* Carpet Grid */
+.carpet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.carpet-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+
+.carpet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
+}
+
+.carpet-card.selected {
+  border-color: #8b6914;
+  box-shadow: 0 8px 24px rgba(139, 105, 20, 0.25);
+}
+
+/* Carpet Pattern Visual */
+.carpet-pattern {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.carpet-fringe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #c8a96e 0px,
+    #c8a96e 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.carpet-fringe.top {
+  top: 0;
+}
+.carpet-fringe.bottom {
+  bottom: 0;
+}
+
+.carpet-info {
+  padding: 1.25rem;
+}
+
+.carpet-info h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: #2c1810;
+}
+
+.carpet-desc {
+  font-size: 0.85rem;
+  color: #6b5b50;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.carpet-specs {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #8b7b70;
+  margin-bottom: 0.75rem;
+}
+
+.carpet-specs span {
+  background: #f5f0e8;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.carpet-price {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #8b6914;
+}
+
+/* Checkout */
+.checkout-section {
+  margin-top: 1rem;
+}
+
+.checkout-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
+  max-width: 560px;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f0ebe4;
+}
+
+.checkout-item .label {
+  color: #8b7b70;
+  font-size: 0.9rem;
+}
+
+.checkout-item .value {
+  font-weight: 500;
+}
+
+.address-field {
+  margin-top: 1.25rem;
+}
+
+.address-field label {
+  display: block;
+  font-size: 0.85rem;
+  color: #8b7b70;
+  margin-bottom: 0.4rem;
+}
+
+.address-field input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd5ca;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: "Inter", sans-serif;
+  background: #faf7f2;
+  transition: border-color 0.2s;
+}
+
+.address-field input:focus {
+  outline: none;
+  border-color: #8b6914;
+}
+
+.checkout-btn {
+  margin-top: 1.25rem;
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #8b6914, #a67c1a);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.checkout-btn:hover {
+  opacity: 0.9;
+}
+
+.checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Order Summary */
+.order-summary {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #f0ebe4;
+}
+
+.order-summary h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.summary-row.carrier {
+  font-size: 0.85rem;
+  color: #8b7b70;
+}
+
+.summary-row.total {
+  border-top: 2px solid #2c1810;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+}
+
+.free-shipping {
+  color: #2a7d3f;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #8b7b70;
+  font-size: 0.85rem;
+  margin-top: 3rem;
+}
