@@ -114,7 +114,7 @@ export default function App() {
           <h2>Our Collection</h2>
           <div className="carpet-grid">
             {carpets.map((carpet) => (
-              <div key={carpet.id} className="carpet-card">
+              <article key={carpet.id} className="carpet-card" aria-label={carpet.name}>
                 <CarpetPattern color={carpet.color} pattern={carpet.pattern} />
                 <div className="carpet-info">
                   <h3>{carpet.name}</h3>
@@ -133,7 +133,7 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
@@ -189,14 +189,15 @@ export default function App() {
               </button>
 
               {checkoutResult && (
-                <div className="order-summary">
-                  <div className="summary-row">
-                    <span>Subtotal</span>
-                    <span>{formatPrice(checkoutResult.subtotal)}</span>
+                <div className="order-summary" role="table">
+                  <div className="summary-row" role="row">
+                    <span role="columnheader">Subtotal</span>
+                    <span role="cell">{formatPrice(checkoutResult.subtotal)}</span>
                   </div>
-                  <div className="summary-row shipping">
-                    <span>Shipping</span>
+                  <div className="summary-row shipping" role="row">
+                    <span role="columnheader">Shipping</span>
                     <span
+                      role="cell"
                       className={
                         checkoutResult.shippingCost === 0 ? "free-shipping" : ""
                       }
@@ -206,17 +207,9 @@ export default function App() {
                         : formatPrice(checkoutResult.shippingCost)}
                     </span>
                   </div>
-                  {checkoutResult.carrier && (
-                    <div className="summary-row carrier">
-                      <span>Carrier</span>
-                      <span>
-                        {checkoutResult.carrier} ({checkoutResult.estimatedDays} days)
-                      </span>
-                    </div>
-                  )}
-                  <div className="summary-row total">
-                    <span>Total</span>
-                    <span>{formatPrice(checkoutResult.total)}</span>
+                  <div className="summary-row total" role="row">
+                    <span role="columnheader">Total</span>
+                    <span role="cell">{formatPrice(checkoutResult.total)}</span>
                   </div>
                   <button className="buy-now-btn">Buy Now</button>
                 </div>

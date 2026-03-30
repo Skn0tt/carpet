@@ -120,9 +120,6 @@ app.post("/api/checkout", async (req, res) => {
     return;
   }
 
-  // Simulate order processing delay (inventory check, payment validation, etc.)
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-
   const result: CheckoutResponse = {
     carpetName: carpet.name,
     subtotal: carpet.price,
@@ -132,8 +129,6 @@ app.post("/api/checkout", async (req, res) => {
     estimatedDays: 0,
   };
 
-  // BUG: missing `await` — fetchShippingCost returns a Promise,
-  // but .then() runs asynchronously after we've already returned `result`
   fetchShippingCost({
     width: carpet.width,
     length: carpet.length,
@@ -145,6 +140,9 @@ app.post("/api/checkout", async (req, res) => {
     result.carrier = quote.carrier;
     result.estimatedDays = quote.estimatedDays;
   });
+
+  // Simulate order processing delay (inventory check, payment validation, etc.)
+  await new Promise((resolve) => setTimeout(resolve, 1500));
 
   res.json(result);
 });
