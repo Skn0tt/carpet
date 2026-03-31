@@ -28,7 +28,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npx playwright test --fail-on-flaky-tests
 
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
