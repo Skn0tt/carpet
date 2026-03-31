@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("checkout flow", async ({ page }) => {
+test("checkout flow", { tag: ["@smoke", "@checkout", "@P0"] }, async ({ page }) => {
   await page.goto("/");
 
   await page.getByRole("article", { name: "Persian Royal Heritage" }).getByRole('button', { name: "Buy" }).click();

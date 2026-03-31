@@ -6,7 +6,9 @@ export default defineConfig({
     baseURL: "http://localhost:5173",
     trace: "retain-on-failure-and-retries",
   },
-  reporter: "html",
+  reporter: [["html", {
+    title: "Production Smoke Tests",
+  }]],
   retries: 2,
   webServer: [
     {
