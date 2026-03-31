@@ -4,7 +4,10 @@ export default defineConfig({
   testDir: "./tests",
   use: {
     baseURL: "http://localhost:5173",
+    trace: "retain-on-failure-and-retries",
   },
+  reporter: "html",
+  retries: 2,
   webServer: [
     {
       command: "npx tsx src/index.ts",

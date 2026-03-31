@@ -11,35 +11,36 @@ interface ShippingQuote {
   estimatedDays: number;
 }
 
+let isColdStart = true;
+
 export async function fetchShippingCost(
   params: ShippingParams
 ): Promise<ShippingQuote> {
   // Simulate third-party shipping provider API call
-  // with realistic variable network latency
-  const latency = Math.random() * 3000;
+  // with cold-start on first call (3s), then warm (1s)
+  const latency = isColdStart ? 3000 : 1000;
+  isColdStart = false;
 
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      // Calculate cost based on dimensions, weight, and distance
-      const area = params.width * params.length;
-      const volumetricWeight = area * 0.8;
-      const effectiveWeight = Math.max(params.weight, volumetricWeight);
+  await new Promise((resolve) => setTimeout(resolve, latency));
 
-      // Base rate + per-lb rate + oversized surcharge for large carpets
-      const baseRate = 12.99;
-      const perLbRate = 1.45;
-      const oversizedSurcharge = area > 80 ? 35.0 : 0;
+  // Calculate cost based on dimensions, weight, and distance
+  const area = params.width * params.length;
+  const volumetricWeight = area * 0.8;
+  const effectiveWeight = Math.max(params.weight, volumetricWeight);
 
-      const cost =
-        Math.round(
-          (baseRate + effectiveWeight * perLbRate + oversizedSurcharge) * 100
-        ) / 100;
+  // Base rate + per-lb rate + oversized surcharge for large carpets
+  const baseRate = 12.99;
+  const perLbRate = 1.45;
+  const oversizedSurcharge = area > 80 ? 35.0 : 0;
 
-      resolve({
-        cost,
-        carrier: "CarpetExpress Freight",
-        estimatedDays: area > 80 ? 7 : 5,
-      });
-    }, latency);
-  });
+  const cost =
+    Math.round(
+      (baseRate + effectiveWeight * perLbRate + oversizedSurcharge) * 100
+    ) / 100;
+
+  return {
+    cost,
+    carrier: "CarpetExpress Freight",
+    estimatedDays: area > 80 ? 7 : 5,
+  };
 }
